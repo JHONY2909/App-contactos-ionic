@@ -24,6 +24,10 @@ export class HomePage implements OnInit {
     this.router.navigate(['/contact-form']);
   }
 
+  viewContact(id: number) {
+    this.router.navigate(['/contact-detail', id]);
+  }
+
   editContact(id: number) {
     this.router.navigate(['/contact-form', id]);
   }

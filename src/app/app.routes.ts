@@ -17,5 +17,9 @@ export const routes: Routes = [
   {
     path: 'contact-form/:id',  // Para editar un contacto específico
     loadComponent: () => import('./contact-form/contact-form.page').then(m => m.ContactFormPage)
+  },
+  {
+    path: 'contact-detail/:id',
+    loadComponent: () => import('./contact-detail/contact-detail.page').then( m => m.ContactDetailPage)
   }
 ];

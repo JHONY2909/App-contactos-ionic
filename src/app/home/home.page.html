@@ -6,17 +6,17 @@
 
 <ion-content>
   <ion-list>
-    <ion-item *ngFor="let contact of contacts">
+    <ion-item *ngFor="let contact of contacts" (click)="viewContact(contact.id)" button>
       <ion-label>
         <h2>{{ contact.name }}</h2>
         <p>{{ contact.phone }}</p>
         <p *ngIf="contact.email">{{ contact.email }}</p>
       </ion-label>
       <ion-buttons slot="end">
-        <ion-button fill="solid" (click)="editContact(contact.id)" color="primary" size="default" aria-label="Editar contacto">
+        <ion-button fill="solid" (click)="editContact(contact.id); $event.stopPropagation()" color="primary" size="default" aria-label="Editar contacto">
           <ion-icon name="create" aria-hidden="true"></ion-icon>
         </ion-button>
-        <ion-button fill="solid" (click)="deleteContact(contact.id)" color="danger" size="default" aria-label="Eliminar contacto">
+        <ion-button fill="solid" (click)="deleteContact(contact.id); $event.stopPropagation()" color="danger" size="default" aria-label="Eliminar contacto">
           <ion-icon name="trash" aria-hidden="true"></ion-icon>
         </ion-button>
       </ion-buttons>
